@@ -90,11 +90,14 @@ let foodMenu = [
     }
 ]
 
-//
+//getting Dom elements
 
 
 const menuUI = document.querySelector(".food-items");
 const inputUI = document.querySelector("input");
+const priceRange = document.querySelector("#priceRange");
+const priceValue = document.querySelector("#priceValue");
+
 
 
 //rendering menu function started
@@ -152,31 +155,35 @@ let renderMenu = (category) => {
 //rendering menu
 renderMenu()
 
-// setting event on input
+//input filter function
 
 const filterInput = (input) => {
-    inputDataArray = foodMenu.filter(item => item.name.toLocaleLowerCase().includes(input.toLocaleLowerCase()) )  //item.name.toLocaleLowerCase() === input.toLocaleLowerCase()
+    //filtering by name
+    let inputDataArray = foodMenu.filter(item => item.name.toLocaleLowerCase().includes(input.toLocaleLowerCase()) )  //item.name.toLocaleLowerCase() === input.toLocaleLowerCase()
     console.log(inputDataArray)
-     inputDataArray = inputDataArray.map((item) => {
-            inputData = `<div class="food-item">
-                <div class="img-container">
-                    <img src="${item.imageSource}">
-                </div>
-                <div class="item-details">
-                    <div class="name-price">
-                        <span class="item-name">${item.name}</span>
-                        <span class="item-price">${item.price}</span>
-                    </div>
-                    <div class="item-description">
-                        ${item.description}
-                    </div>
-                </div>
-            </div>`
-            
-            return inputData
+     inputDataArray = inputDataArray.filter(elem => elem.price <= Number(priceRange.value));
+    
+    inputDataArray = inputDataArray.map((item) => {
+        inputData = `<div class="food-item">
+        <div class="img-container">
+        <img src="${item.imageSource}">
+        </div>
+        <div class="item-details">
+        <div class="name-price">
+        <span class="item-name">${item.name}</span>
+        <span class="item-price">${item.price}</span>
+        </div>
+        <div class="item-description">
+        ${item.description}
+        </div>
+        </div>
+        </div>`
+        
+        return inputData
     })
     menuUI.innerHTML = inputDataArray.join("")
 }
+// setting event on input
 
 inputUI.addEventListener("input",(e)=> {
     console.log(e.target.value)
@@ -186,11 +193,12 @@ inputUI.addEventListener("input",(e)=> {
 
 
 
-/// range 
+///price  range work
 
-const priceRange = document.querySelector("#priceRange");
-const priceValue = document.querySelector("#priceValue");
 
 priceRange.addEventListener("input", () => {
+    //changing the range value on ui
     priceValue.textContent = `Rs. ${priceRange.value}`;
+
 });
+console.log(priceRange.value)
