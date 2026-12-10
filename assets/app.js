@@ -94,7 +94,10 @@ let foodMenu = [
 
 
 const menuUI = document.querySelector(".food-items");
-//rendering menu function
+const inputUI = document.querySelector("input");
+
+
+//rendering menu function started
 
 let renderMenu = (category) => {
       let htmlDataArray = []
@@ -147,7 +150,36 @@ let renderMenu = (category) => {
 }
 
 //rendering menu
-
-
 renderMenu()
 
+// setting event on input
+
+const filterInput = (input) => {
+    inputDataArray = foodMenu.filter(item => item.name.toLocaleLowerCase().includes(input.toLocaleLowerCase()) )  //item.name.toLocaleLowerCase() === input.toLocaleLowerCase()
+    console.log(inputDataArray)
+     inputDataArray = inputDataArray.map((item) => {
+            inputData = `<div class="food-item">
+                <div class="img-container">
+                    <img src="${item.imageSource}">
+                </div>
+                <div class="item-details">
+                    <div class="name-price">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-price">${item.price}</span>
+                    </div>
+                    <div class="item-description">
+                        ${item.description}
+                    </div>
+                </div>
+            </div>`
+            
+            return inputData
+    })
+    menuUI.innerHTML = inputDataArray.join("")
+}
+
+inputUI.addEventListener("input",(e)=> {
+    console.log(e.target.value)
+    let userInput = e.target.value
+    filterInput(userInput)
+})
