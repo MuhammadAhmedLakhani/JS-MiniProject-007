@@ -26,10 +26,40 @@
     outline: 0;
     border-radius: 20px;
 }
+.range-buttons-container {
+    width: 50%;
+    display: flex;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+.range-container {
+    font-size: 21px;
+    color: rgb(2, 79, 105);
+}
+#priceRange {
+    width: 100%;
+    appearance: none;
+    height: 6px;
+    background: #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Chrome, Edge, Safari */
+#priceRange::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #3b656f;
+    cursor: grab;
+}
+
 
 .btns {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 30px;
     margin-bottom: 50px;
 }

@@ -14,11 +14,19 @@
         <div class="input-container">
             <input id="input" type="text" placeholder="searh your next appetite">
         </div>
-        <div class="btns">
-            <button onclick="renderMenu()">All</button>
-            <button onclick="renderMenu('Lunch')">Lunch</button>
-            <button onclick="renderMenu('Breakfast')">Breakfast</button>
-            <button onclick="renderMenu('Shakes')">Shakes</button>
+        <div class="range-buttons-container">
+            <div class="range-container">
+                <label for="priceRange">Set Price:</label>
+                <span id="priceValue">Rs. 300</span>
+
+                <input type="range" id="priceRange" min="200" max="1500" step="100" value="300">
+            </div>
+            <div class="btns">
+                <button onclick="renderMenu()">All</button>
+                <button onclick="renderMenu('Lunch')">Lunch</button>
+                <button onclick="renderMenu('Breakfast')">Breakfast</button>
+                <button onclick="renderMenu('Shakes')">Shakes</button>
+            </div>
         </div>
         <div class="food-items">
         </div>

@@ -183,3 +183,14 @@ inputUI.addEventListener("input",(e)=> {
     let userInput = e.target.value
     filterInput(userInput)
 })
+
+
+
+/// range 
+
+const priceRange = document.querySelector("#priceRange");
+const priceValue = document.querySelector("#priceValue");
+
+priceRange.addEventListener("input", () => {
+    priceValue.textContent = `Rs. ${priceRange.value}`;
+});
