@@ -1,0 +1,76 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.main {
+    padding-top: 50px;
+}
+.main-headiing {
+    text-align: center;
+    font-size: 50px;
+    color: rgb(3, 69, 102);
+    padding: 20px 0 40px 0;
+}
+
+.btns {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.btns button {
+    padding: 5px 10px;
+    font-size: 21px;
+    color: rgb(2, 79, 105);
+    border-radius: 20px;
+}
+
+.food-items {
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.food-item {
+    width: 45%;
+    display: flex;
+    gap: 10px;
+}
+.item-details {
+    width: 60%;
+    padding: 10px;
+}
+.name-price{
+    display: flex;
+    justify-content: space-between;
+}
+
+.item-name {
+    font-size: 28px;
+    color:rgb(2, 79, 105);
+}
+
+.item-name{
+    font-size: 18px;
+    color:rgb(2, 79, 105);
+}
+
+.item-description {
+    font-size: 18px;
+    color: rgba(92, 92, 92, 0.991);
+    padding-top: 10px;
+}
+.img-container {
+    max-width: 40%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.img-container > img {
+    width: 100%;
+    object-fit: contain;
+}
