@@ -97,7 +97,7 @@ const menuUI = document.querySelector(".food-items");
 const inputUI = document.querySelector("input");
 const priceRange = document.querySelector("#priceRange");
 const priceValue = document.querySelector("#priceValue");
-
+let userInput;
 
 
 //rendering menu function started
@@ -156,12 +156,15 @@ let renderMenu = (category) => {
 renderMenu()
 
 //input filter function
-
+let inputDataArray;
 const filterInput = (input) => {
+    console.log("working");
+    console.log(input)
     //filtering by name
-    let inputDataArray = foodMenu.filter(item => item.name.toLocaleLowerCase().includes(input.toLocaleLowerCase()) )  //item.name.toLocaleLowerCase() === input.toLocaleLowerCase()
+    inputDataArray = foodMenu.filter(item => item.name.toLocaleLowerCase().includes(input.toLocaleLowerCase()) )  //item.name.toLocaleLowerCase() === input.toLocaleLowerCase()
     console.log(inputDataArray)
-     inputDataArray = inputDataArray.filter(elem => elem.price <= Number(priceRange.value));
+    inputDataArray = inputDataArray.filter(elem => elem.price <= Number(priceRange.value));
+    console.log(inputDataArray)
     
     inputDataArray = inputDataArray.map((item) => {
         inputData = `<div class="food-item">
@@ -187,7 +190,7 @@ const filterInput = (input) => {
 
 inputUI.addEventListener("input",(e)=> {
     console.log(e.target.value)
-    let userInput = e.target.value
+     userInput = e.target.value
     filterInput(userInput)
 })
 
@@ -196,9 +199,13 @@ inputUI.addEventListener("input",(e)=> {
 ///price  range work
 
 
-priceRange.addEventListener("input", () => {
+priceRange.addEventListener("input", (e) => {
     //changing the range value on ui
     priceValue.textContent = `Rs. ${priceRange.value}`;
 
+    //connecting the price range changes to ui
+
+    // let userInput = e.target.value
+    filterInput(userInput)
 });
 console.log(priceRange.value)
