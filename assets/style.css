@@ -12,6 +12,20 @@
     color: rgb(3, 69, 102);
     padding: 20px 0 40px 0;
 }
+.input-container {
+}
+.input-container  input {
+    width: 50%;
+    padding: 15px 30px;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 30px;
+    font-size: 21px;
+    background-color: aliceblue;
+    border: 0;
+    outline: 0;
+    border-radius: 20px;
+}
 
 .btns {
     display: flex;
@@ -65,8 +79,8 @@
     padding-top: 10px;
 }
 .img-container {
-    max-width: 40%;
-    height: 220px;
+    width: 40%;
+    height: 250px;
     overflow: hidden;
 }
 
