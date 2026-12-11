@@ -97,123 +97,88 @@ const menuUI = document.querySelector(".food-items");
 const inputUI = document.querySelector("input");
 const priceRange = document.querySelector("#priceRange");
 const priceValue = document.querySelector("#priceValue");
-let userInput = "";
 
+let stateObject = {
+    userInput: "",
+    rangeMax: priceRange.value,
+    category: null
+}
+
+
+//making ui component seprate for dynamic ui updates
+
+const foodCard = (item) => {
+   return  `<div class="food-item">
+                <div class="img-container">
+                    <img src="${item.imageSource}">
+                </div>
+                <div class="item-details">
+                    <div class="name-price">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-price">${item.price}</span>
+                    </div>
+                    <div class="item-description">
+                        ${item.description}
+                    </div>
+                </div>
+            </div>`
+
+}
 
 //rendering menu function started
 
-let renderMenu = (category) => {
-    console.log("category", category)
-    let htmlDataArray = []
+let renderMenu = () => {
+
+    //CATEGORY CHECK
+    let categoryCheck = (item) => { return !stateObject.category || stateObject.category === item.category; }
+
+    //Search Input  Check
+
+    let inputCheck = (item) => item.name.toLowerCase().includes(stateObject.userInput);
+
+    //price range Check
+
+    let priceRangeCheck = (item) => item.price <= Number(stateObject.rangeMax)
+
     //mapping menu items into html struture
-    //for dynamic rendering
-    if (category) {
-        htmlDataArray = foodMenu.filter(item => item.category.toLowerCase() === category.toLowerCase()).map((item) => {
-            foodItemUI = `<div class="food-item">
-                <div class="img-container">
-                    <img src="${item.imageSource}">
-                </div>
-                <div class="item-details">
-                    <div class="name-price">
-                        <span class="item-name">${item.name}</span>
-                        <span class="item-price">${item.price}</span>
-                    </div>
-                    <div class="item-description">
-                        ${item.description}
-                    </div>
-                </div>
-            </div>`
-
-            return foodItemUI
-
-        })
-    } else {
-        htmlDataArray = foodMenu.map((item) => {
-            foodItemUI = `<div class="food-item">
-                <div class="img-container">
-                    <img src="${item.imageSource}">
-                </div>
-                <div class="item-details">
-                    <div class="name-price">
-                        <span class="item-name">${item.name}</span>
-                        <span class="item-price">${item.price}</span>
-                    </div>
-                    <div class="item-description">
-                        ${item.description}
-                    </div>
-                </div>
-            </div>`
-            return foodItemUI
-        })
-        // rendering input filter function as well 
-        filterInput(userInput)
-    }
-    //appying dynamic html to ui
-
-    menuUI.innerHTML += htmlDataArray.join("");
-
-
-}
-
-
-//input filter function
-let inputDataArray;
-const filterInput = (input) => {
-    console.log("working");
-    console.log(input)
-    //filtering by name
-    inputDataArray = foodMenu.filter(item => item.name.toLocaleLowerCase().includes(input.toLocaleLowerCase()))  //item.name.toLocaleLowerCase() === input.toLocaleLowerCase()
-    console.log(inputDataArray)
-    inputDataArray = inputDataArray.filter(elem => elem.price <= Number(priceRange.value));
-    console.log(inputDataArray)
-
-    inputDataArray = inputDataArray.map((item) => {
-        inputData = `<div class="food-item">
-        <div class="img-container">
-        <img src="${item.imageSource}">
-        </div>
-        <div class="item-details">
-        <div class="name-price">
-        <span class="item-name">${item.name}</span>
-        <span class="item-price">${item.price}</span>
-        </div>
-        <div class="item-description">
-        ${item.description}
-        </div>
-        </div>
-        </div>`
-
-        return inputData
+    htmlDataArray = foodMenu.filter(item => {
+        return categoryCheck(item) && inputCheck(item) && priceRangeCheck(item)  //filter if threee of them true
     })
-    menuUI.innerHTML = inputDataArray.join("")
+    htmlDataArray = htmlDataArray.map((item) =>foodCard(item))
+    
+    //appying dynamic html to ui
+    menuUI.innerHTML = htmlDataArray.join("");
 }
+
+//changing category handling function
+
+const setCategory = (category) => {
+    stateObject.category = category;
+    renderMenu()
+}
+
 // setting event on input
 
 inputUI.addEventListener("input", (e) => {
-    console.log(e.target.value)
-    userInput = e.target.value
-    filterInput(userInput)
+    stateObject.userInput = e.target.value
+    renderMenu()
 })
 
 
 
-///price  range work
+//setting event on price range
 
 
 priceRange.addEventListener("input", (e) => {
-    //changing the range value on ui
-    priceValue.textContent = `Rs. ${priceRange.value}`;
 
     //connecting the price range changes to ui
-
-    // let userInput = e.target.value
-    filterInput(userInput)
+    stateObject.rangeMax = e.target.value
+    //changing the range value on ui
+    priceValue.textContent = `Rs. ${stateObject.rangeMax}`;
+    renderMenu()
 });
-console.log(priceRange.value)
 
 // --------------------------- program starts first time ------------------
 //rendering menu
 renderMenu()
 
-// // rendering input filter function as well
-// filterInput(userInput)
